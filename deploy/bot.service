@@ -1,0 +1,38 @@
+[Unit]
+Description=PengManager owner BOT
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/var/lib/pengmanager-bot-orca /srv/pengmanager-bot-orca-journal
+
+[Service]
+Type=simple
+User=pengmanager-bot-orca
+Group=pengmanager-bot-orca
+WorkingDirectory=/opt/pengmanager-bot-orca
+Environment=BOT_MODE=real
+Environment=HOST=127.0.0.1
+Environment=PORT=4330
+Environment=BOT_CONFIG=/etc/pengmanager-orca/bot.json
+Environment=BOT_DATA_DIR=/var/lib/pengmanager-bot-orca
+Environment=BOT_JOURNAL_DIR=/srv/pengmanager-bot-orca-journal
+LoadCredentialEncrypted=BOT_OWNER_PASSWORD_HASH:/etc/pengmanager-orca/credentials/BOT_OWNER_PASSWORD_HASH
+LoadCredentialEncrypted=BOT_MODEL_KEY:/etc/pengmanager-orca/credentials/BOT_MODEL_KEY
+ExecStart=/usr/bin/node /opt/pengmanager-bot-orca/scripts/bot-admin.mjs serve
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=90
+UMask=0077
+StateDirectory=pengmanager-bot-orca
+StateDirectoryMode=0700
+ReadWritePaths=/var/lib/pengmanager-bot-orca /srv/pengmanager-bot-orca-journal
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

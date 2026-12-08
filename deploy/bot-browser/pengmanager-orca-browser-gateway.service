@@ -1,0 +1,25 @@
+[Unit]
+Description=PengManager authenticated browser gateway
+Requires=pengmanager-orca-browser-worker.service
+After=network-online.target pengmanager-orca-browser-worker.service
+
+[Service]
+Type=simple
+User=pengmanager-orca-browser-gateway
+Group=pengmanager-orca-browser-rfb
+WorkingDirectory=/opt/pengmanager-bot-orca
+EnvironmentFile=/etc/pengmanager-orca/browser-gateway.env
+ExecStart=/usr/bin/node /opt/pengmanager-bot-orca/deploy/bot-browser/gateway.mjs
+Restart=on-failure
+RestartSec=3
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target
